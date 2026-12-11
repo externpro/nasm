@@ -15,11 +15,12 @@ if(WIN32 AND NOT UNIX)
       <SOURCE_DIR>/LICENSE <INSTALL_DIR>/share/LICENSE
     INSTALL_COMMAND ""
     )
-  set(exePath EXE_PATH bin/nasm)
+  xpPrebuiltComponent(nasm TYPE executable LOCATION bin/nasm)
+  set(exeArg EXE nasm)
   ExternalProject_Get_Property(${PROJECT_NAME} INSTALL_DIR)
   install(DIRECTORY ${INSTALL_DIR}/ DESTINATION . USE_SOURCE_PERMISSIONS)
 endif()
-xpExternPackage(${exePath} BASE v0 XPDIFF "bin"
+xpExternPackage(${exeArg} BASE v0 XPDIFF "bin"
   WEB "https://www.nasm.us/"
   DESC "The Netwide Assembler - an 80x86 and x86-64 assembler (MSW-only)"
   LICENSE "[BSD-2-Clause](https://www.nasm.us/ 'BSD 2-Clause Simplified License')"
